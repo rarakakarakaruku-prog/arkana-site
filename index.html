@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ARKANA — магическое RPG-выживание в Minecraft</title>
-<meta name="description" content="ARKANA — Minecraft-сервер с магией, маной, метеоритами, бестиарием, рейдами и торговлей. Java и Bedrock.">
-<meta property="og:title" content="ARKANA — магическое RPG-выживание">
-<meta property="og:description" content="Мана, заклинания, метеориты, рейды и Книга монстров. Заходи с Java и Bedrock.">
-<meta property="og:image" content="img/hero.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%2312081f'/><path d='M8 2l5 12H10L8 9 6 14H3z' fill='%23b47cff'/></svg>">
+<title>ARKANA — магазин и сервер Minecraft</title>
+<meta name="description" content="ARKANA — Minecraft-сервер: Церковь против Повелителя демонов, четыре стихии, магия и рейды. Привилегии, кейсы и валюта.">
+<meta property="og:title" content="ARKANA — выбери сторону">
+<meta property="og:description" content="Церковь или Повелитель? Привилегии, кейсы стихий и валюта сервера ARKANA.">
+<meta property="og:image" content="img/hero2.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%2312081f'/><path d='M8 2l5 12H10L8 9 6 14H3z' fill='%23ffd166'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,13 +20,16 @@
 <header class="nav" id="nav">
   <a class="logo" href="#top"><span class="logo-mark"></span>ARKANA</a>
   <nav class="nav-links" id="navLinks">
-    <a href="#world">Мир</a>
-    <a href="#systems">Системы</a>
+    <a href="#shop">Магазин</a>
+    <a href="#forces">Силы мира</a>
+    <a href="#systems">О сервере</a>
     <a href="#start">Как начать</a>
-    <a href="#shop">Привилегии</a>
     <a href="#rules">Правила</a>
   </nav>
-  <button class="btn btn-small btn-gold copy-ip" data-ip>Играть</button>
+  <a class="btn btn-small btn-gold" href="#shop">
+    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM5.2 4l.9 2H21l-3.6 7H8.5l-.9 1.6L7.5 15H19v2H7c-1.5 0-2.4-1.6-1.7-2.9L6.6 12 3 4H1V2h3.3z"/></svg>
+    Донат
+  </a>
   <button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
 </header>
 
@@ -36,103 +39,121 @@
   <canvas id="sparks"></canvas>
   <div class="hero-shade"></div>
   <div class="hero-inner">
-    <div class="tag pixel"><span class="dot"></span>Сезон I · Пробуждение маны</div>
+    <div class="tag pixel"><span class="dot"></span>Сезон I · Война Церкви и Повелителя</div>
     <h1 class="hero-title">ARKANA</h1>
-    <p class="hero-sub">Магическое RPG-выживание. Копи ману, изучай заклинания, охоться на метеориты
-      и защищай свой замок от рейдов — вместе с друзьями с Java и Bedrock.</p>
-
-    <div class="ip-box">
-      <div class="ip-left">
-        <span class="ip-label pixel">IP сервера</span>
-        <span class="ip-value" id="ipText">play.arkana.ru</span>
+    <p class="hero-sub">Свет Церкви или пламя Повелителя демонов. Четыре стихии, магия, рейды и война за мир —
+      <b>выбери сторону и войди в историю.</b></p>
+    <div class="hero-actions">
+      <a class="btn btn-gold btn-big" href="#shop">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M5 16 3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
+        Открыть магазин
+      </a>
+      <div class="ip-box">
+        <div class="ip-left">
+          <span class="ip-label pixel">IP сервера</span>
+          <span class="ip-value" id="ipText">play.arkana.ru</span>
+        </div>
+        <button class="btn btn-ghost copy-ip" data-ip aria-label="Скопировать IP">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+        </button>
       </div>
-      <button class="btn btn-gold copy-ip" data-ip>
-        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
-        Скопировать
-      </button>
     </div>
-
     <div class="hero-meta">
       <div class="meta"><span class="status" id="statusDot"></span><b id="online">—</b><span>игроков онлайн</span></div>
       <div class="meta"><b>1.21.11</b><span>Java</span></div>
       <div class="meta"><b>Bedrock</b><span>порт 19132</span></div>
     </div>
   </div>
-  <a class="scroll-hint" href="#world" aria-label="Листать вниз"><span></span></a>
 </section>
 
-<!-- ===== Мир / фичи с картинками ===== -->
-<section class="section" id="world">
+<!-- ===== МАГАЗИН — главный блок ===== -->
+<section class="shop" id="shop">
+  <!-- окошки-разделы -->
+  <div class="cats" id="cats">
+    <button class="cat active" data-cat="ranks" style="--img:url(img/cat-ranks.jpg);--c:#ffd166">
+      <span class="cat-glow"></span>
+      <span class="cat-body"><span class="cat-kicker pixel">Раздел 01</span><b>Привилегии</b><small>Ранги с бонусами навсегда</small></span>
+      <span class="cat-arrow">→</span>
+    </button>
+    <button class="cat" data-cat="cases" style="--img:url(img/cat-cases.jpg);--c:#b47cff">
+      <span class="cat-glow"></span>
+      <span class="cat-body"><span class="cat-kicker pixel">Раздел 02</span><b>Кейсы</b><small>Ключи стихий и сторон</small></span>
+      <span class="cat-arrow">→</span>
+    </button>
+    <button class="cat" data-cat="coins" style="--img:url(img/cat-coins.jpg);--c:#4dffa6">
+      <span class="cat-glow"></span>
+      <span class="cat-body"><span class="cat-kicker pixel">Раздел 03</span><b>Валюта</b><small>Аркониты для аукциона и магазинов</small></span>
+      <span class="cat-arrow">→</span>
+    </button>
+    <button class="cat" data-cat="kits" style="--img:url(img/artifacts.jpg);--c:#4dd8ff">
+      <span class="cat-glow"></span>
+      <span class="cat-body"><span class="cat-kicker pixel">Раздел 04</span><b>Наборы и услуги</b><small>Киты, артефакты, разбан</small></span>
+      <span class="cat-arrow">→</span>
+    </button>
+  </div>
+
+  <!-- акция -->
+  <div class="promo reveal">
+    <span class="promo-badge pixel">Акция</span>
+    <p><b>−20% на первую покупку</b> по промокоду <span class="mono">ARKANA</span> · до конца сезона</p>
+    <span class="promo-timer pixel" id="promoTimer"></span>
+  </div>
+
+  <!-- витрина раздела -->
+  <div class="store" id="store">
+    <div class="store-head">
+      <div>
+        <span class="kicker pixel" id="storeKicker">// раздел 01</span>
+        <h2 id="storeTitle">Привилегии</h2>
+        <p id="storeDesc" class="muted-text">Выдаются навсегда на весь сезон. Бонусы складываются с наградами за игру.</p>
+      </div>
+      <div class="tabs" id="tabs">
+        <button data-cat="ranks" class="active">Привилегии</button>
+        <button data-cat="cases">Кейсы</button>
+        <button data-cat="coins">Валюта</button>
+        <button data-cat="kits">Наборы</button>
+      </div>
+    </div>
+    <div class="items" id="items"></div>
+  </div>
+  <p class="note">Черновик: названия, состав и цены — заглушки. Оплата подключается к донат-сервису.</p>
+</section>
+
+<!-- ===== Шесть сил мира ===== -->
+<section class="section" id="forces">
   <div class="section-head reveal">
-    <span class="kicker pixel">// что тебя ждёт</span>
-    <h2>Мир, где у каждого вечера есть сюжет</h2>
-    <p>Не очередной ванильный сервер с /home и /tpa. Здесь каждая механика написана под сервер с нуля.</p>
+    <span class="kicker pixel">// лор сезона</span>
+    <h2>Шесть сил мира</h2>
+    <p>Четыре стихии держат мир в равновесии. Две силы хотят его забрать. За кого сыграешь ты?</p>
   </div>
 
-  <div class="features">
-    <article class="feature big reveal">
-      <div class="f-img" style="--img:url(img/magic.jpg)"></div>
-      <div class="f-body">
-        <span class="f-tag" style="--c:#b47cff">Магия</span>
-        <h3>Мана и заклинания</h3>
-        <p>Полоска маны прямо над хотбаром. Способности, гримуары и магические предметы тратят ману —
-          а если уйдёшь в минус, получишь дебаффы. Рискнёшь?</p>
+  <div class="sides">
+    <article class="side church reveal" style="--img:url(img/church.jpg)">
+      <div class="side-body">
+        <span class="f-tag" style="--c:#ffd166">Ключевая сила</span>
+        <h3>Святая Церковь</h3>
+        <p>Паладины и жрецы света. Благословения, защитные ауры и лечение союзников. Их собор — сердце обороны мира.</p>
       </div>
     </article>
+    <div class="vs pixel">VS</div>
+    <article class="side lord reveal" style="--img:url(img/lord.jpg)">
+      <div class="side-body">
+        <span class="f-tag" style="--c:#ff4d6d">Ключевая сила</span>
+        <h3>Крепость Повелителя</h3>
+        <p>Повелитель демонов и его легионы. Проклятия, призыв нежити и рейды из Незера. Его крепость нельзя взять в одиночку.</p>
+      </div>
+    </article>
+  </div>
 
-    <article class="feature reveal">
-      <div class="f-img" style="--img:url(img/meteor.jpg)"></div>
-      <div class="f-body">
-        <span class="f-tag" style="--c:#ff7a3d">Ивент</span>
-        <h3>Падение метеорита</h3>
-        <p>Огонь, земля, лёд или ветер. О падении предупреждают заранее, через 6–10 минут метеорит раскалывается
-          и разбрасывает лут. Успей первым.</p>
-      </div>
-    </article>
-
-    <article class="feature reveal">
-      <div class="f-img" style="--img:url(img/bestiary.jpg)"></div>
-      <div class="f-body">
-        <span class="f-tag" style="--c:#4dffa6">Охота</span>
-        <h3>Книга монстров</h3>
-        <p>Уникальные мобы со своими навыками и лутом. Убивай, получай очки исследования
-          и открывай страницы бестиария.</p>
-      </div>
-    </article>
-
-    <article class="feature reveal">
-      <div class="f-img" style="--img:url(img/raid.jpg)"></div>
-      <div class="f-body">
-        <span class="f-tag" style="--c:#ff4d6d">PvP</span>
-        <h3>Приваты и рейды</h3>
-        <p>Приват ставится блоком, а у блока есть прочность с голограммой. Динамит рядом её снимает —
-          на нуле регион падает. Строй стены толще.</p>
-      </div>
-    </article>
-
-    <article class="feature reveal">
-      <div class="f-img" style="--img:url(img/market.jpg)"></div>
-      <div class="f-body">
-        <span class="f-tag" style="--c:#ffd166">Экономика</span>
-        <h3>Торговля и гильдия</h3>
-        <p>Аукцион, скупщики с плавающими ценами, гильдия торговцев и «Дом роскоши» с редкими товарами,
-          которые меняются каждый день.</p>
-      </div>
-    </article>
-
-    <article class="feature wide reveal">
-      <div class="f-img" style="--img:url(img/artifacts.jpg)"></div>
-      <div class="f-body">
-        <span class="f-tag" style="--c:#4dd8ff">Снаряжение</span>
-        <h3>Артефакты и специализации</h3>
-        <p>Четыре слота аксессуаров: ожерелье, эмблема и два кольца. Специализация брони, прокачка статов,
-          кастомные зачарования без лимитов наковальни — собери свой билд.</p>
-      </div>
-    </article>
+  <div class="elements">
+    <article class="el reveal" style="--img:url(img/fire.jpg);--c:#ff7a3d"><div class="el-body"><i>🔥</i><h4>Огонь</h4><p>Урон и ярость. Заклинания взрываются и поджигают.</p></div></article>
+    <article class="el reveal" style="--img:url(img/water.jpg);--c:#4dd8ff"><div class="el-body"><i>💧</i><h4>Вода</h4><p>Контроль и лёд. Замедляй и замораживай врагов.</p></div></article>
+    <article class="el reveal" style="--img:url(img/earth.jpg);--c:#7ee0a1"><div class="el-body"><i>⛰️</i><h4>Земля</h4><p>Броня и стойкость. Стань живой крепостью.</p></div></article>
+    <article class="el reveal" style="--img:url(img/air.jpg);--c:#dfe8ff"><div class="el-body"><i>🌪️</i><h4>Воздух</h4><p>Скорость и рывки. Ударил — и уже далеко.</p></div></article>
   </div>
 </section>
 
-<!-- ===== Системы (мелкие фичи) ===== -->
+<!-- ===== О сервере (системы) ===== -->
 <section class="section section-dark" id="systems">
   <div class="section-head reveal">
     <span class="kicker pixel">// под капотом</span>
@@ -140,14 +161,14 @@
     <p>Всё работает без модов на клиенте — достаточно принять ресурс-пак при входе.</p>
   </div>
   <div class="systems">
-    <div class="sys reveal"><i>✦</i><h4>Способности</h4><p>Активные навыки на слотах 1–9, кулдауны и стоимость в мане.</p></div>
-    <div class="sys reveal"><i>⚔</i><h4>Статы</h4><p>Сила, ловкость, живучесть — качай персонажа под свой стиль.</p></div>
-    <div class="sys reveal"><i>🜂</i><h4>Сюжетные NPC</h4><p>Диалоги с ветками и выбором ответов, квесты и последствия.</p></div>
-    <div class="sys reveal"><i>🎲</i><h4>Ежедневная рулетка</h4><p>Заходи каждый день — серия дней поднимает шанс редкого приза.</p></div>
-    <div class="sys reveal"><i>💰</i><h4>Деньги за мобов</h4><p>Каждый убитый моб приносит монеты, боссы — заметно больше.</p></div>
-    <div class="sys reveal"><i>🗝</i><h4>Лут в мире</h4><p>Сундуки в данжах и структурах с серверными предметами.</p></div>
-    <div class="sys reveal"><i>🎙</i><h4>Голосовой чат</h4><p>Simple Voice Chat — слышишь тех, кто рядом. И с Bedrock тоже.</p></div>
-    <div class="sys reveal"><i>📱</i><h4>Java + Bedrock</h4><p>Играй с ПК, телефона или консоли — на одном сервере.</p></div>
+    <div class="sys reveal"><i>✦</i><h4>Мана и способности</h4><p>Полоска маны над хотбаром, навыки на слотах 1–9.</p></div>
+    <div class="sys reveal"><i>☄</i><h4>Метеориты</h4><p>Падают стихийные метеориты с лутом — успей первым.</p></div>
+    <div class="sys reveal"><i>📖</i><h4>Книга монстров</h4><p>Уникальные мобы с навыками, очки исследования.</p></div>
+    <div class="sys reveal"><i>🧨</i><h4>Приваты и рейды</h4><p>У привата есть прочность — динамит её снимает.</p></div>
+    <div class="sys reveal"><i>⚖</i><h4>Аукцион и гильдия</h4><p>Торговцы, скупщики и «Дом роскоши».</p></div>
+    <div class="sys reveal"><i>💍</i><h4>Артефакты</h4><p>Ожерелье, эмблема, два кольца и спец. брони.</p></div>
+    <div class="sys reveal"><i>🎲</i><h4>Ежедневная рулетка</h4><p>Серия дней поднимает шанс редкого приза.</p></div>
+    <div class="sys reveal"><i>🎙</i><h4>Войсчат и Bedrock</h4><p>Голосовой чат и вход с телефона на один сервер.</p></div>
   </div>
 </section>
 
@@ -160,41 +181,8 @@
   <div class="steps">
     <div class="step reveal"><span class="num pixel">01</span><h4>Скопируй IP</h4><p><b class="mono">play.arkana.ru</b><br>Bedrock — тот же адрес, порт 19132.</p></div>
     <div class="step reveal"><span class="num pixel">02</span><h4>Добавь сервер</h4><p>Minecraft 1.21.11 → «Сетевая игра» → «Добавить сервер».</p></div>
-    <div class="step reveal"><span class="num pixel">03</span><h4>Прими ресурс-пак</h4><p>Без него не будет полоски маны и текстур предметов.</p></div>
+    <div class="step reveal"><span class="num pixel">03</span><h4>Выбери сторону</h4><p>Церковь или Повелитель — решишь у NPC на спавне.</p></div>
   </div>
-</section>
-
-<!-- ===== Привилегии ===== -->
-<section class="section section-dark" id="shop">
-  <div class="section-head reveal">
-    <span class="kicker pixel">// поддержи сервер</span>
-    <h2>Привилегии</h2>
-    <p>Косметика и удобство — без «доната на победу». Баланс решает скилл.</p>
-  </div>
-  <div class="ranks">
-    <div class="rank reveal" style="--c:#7ee0a1">
-      <h4>Странник</h4><div class="price">от … ₽</div>
-      <ul><li>Цветной ник</li><li>2 точки дома</li><li>+10% к максимуму маны</li></ul>
-      <button class="btn btn-ghost">Выбрать</button>
-    </div>
-    <div class="rank reveal" style="--c:#4dd8ff">
-      <h4>Маг</h4><div class="price">от … ₽</div>
-      <ul><li>Всё из «Странника»</li><li>/hat и /craft</li><li>Быстрее реген маны</li><li>Частицы при телепорте</li></ul>
-      <button class="btn btn-ghost">Выбрать</button>
-    </div>
-    <div class="rank hot reveal" style="--c:#b47cff">
-      <span class="ribbon pixel">Хит</span>
-      <h4>Архимаг</h4><div class="price">от … ₽</div>
-      <ul><li>Всё из «Мага»</li><li>Слот на аукционе x2</li><li>Ежедневный бонус в рулетке</li><li>Уникальный титул</li></ul>
-      <button class="btn btn-gold">Выбрать</button>
-    </div>
-    <div class="rank reveal" style="--c:#ffd166">
-      <h4>Легенда</h4><div class="price">от … ₽</div>
-      <ul><li>Всё из «Архимага»</li><li>Свой цвет и префикс</li><li>Питомец-фамильяр</li><li>Голос в выборе ивентов</li></ul>
-      <button class="btn btn-ghost">Выбрать</button>
-    </div>
-  </div>
-  <p class="note">Черновик: названия, состав и цены — заглушки, поменяем под сервер.</p>
 </section>
 
 <!-- ===== Правила + FAQ ===== -->
@@ -214,10 +202,10 @@
     <div class="reveal">
       <span class="kicker pixel">// частые вопросы</span>
       <h2>FAQ</h2>
-      <details><summary>Нужна лицензия?</summary><p>Нет, заходи с любого лаунчера. Ник защищается паролем при первом входе.</p></details>
+      <details><summary>Когда придёт покупка?</summary><p>Сразу после оплаты, если ты в игре. Если нет — при следующем входе.</p></details>
+      <details><summary>Что если ошибся ником?</summary><p>Напиши в поддержку с чеком — перенесём покупку на правильный ник.</p></details>
       <details><summary>Можно с телефона?</summary><p>Да, через Minecraft Bedrock: тот же IP, порт 19132.</p></details>
-      <details><summary>Нужно ставить моды?</summary><p>Нет. Всё серверное, нужен только ресурс-пак — он предложится сам.</p></details>
-      <details><summary>Когда вайп?</summary><p>Раз в сезон, о дате предупреждаем за две недели в Discord и Telegram.</p></details>
+      <details><summary>Привилегия навсегда?</summary><p>Да, до конца сезона. При вайпе привилегия сохраняется.</p></details>
     </div>
   </div>
 </section>
@@ -225,11 +213,11 @@
 <!-- ===== Призыв + футер ===== -->
 <section class="cta reveal">
   <div class="cta-bg"></div>
-  <h2>Мана уже копится. <span class="grad" style="white-space:nowrap">Твоя — нет.</span></h2>
+  <h2>Повелитель уже собирает легион. <span class="grad" style="white-space:nowrap">А ты?</span></h2>
   <div class="cta-actions">
-    <button class="btn btn-gold btn-big copy-ip" data-ip>Скопировать IP</button>
+    <a class="btn btn-gold btn-big" href="#shop">В магазин</a>
+    <button class="btn btn-ghost btn-big copy-ip" data-ip>Скопировать IP</button>
     <a class="btn btn-ghost btn-big" href="#" target="_blank" rel="noopener">Discord</a>
-    <a class="btn btn-ghost btn-big" href="#" target="_blank" rel="noopener">Telegram</a>
   </div>
 </section>
 
@@ -237,6 +225,34 @@
   <div><span class="logo small"><span class="logo-mark"></span>ARKANA</span> © 2026</div>
   <div class="muted">Не является официальным продуктом Minecraft. Не одобрено и не связано с Mojang или Microsoft.</div>
 </footer>
+
+<!-- ===== Окошко товара ===== -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="modal-x" data-close aria-label="Закрыть">✕</button>
+    <div class="m-img" id="mImg"></div>
+    <div class="m-body">
+      <span class="f-tag" id="mTag"></span>
+      <h3 id="mTitle"></h3>
+      <p id="mDesc" class="muted-text"></p>
+      <ul id="mList" class="m-list"></ul>
+      <label class="m-field">
+        <span>Ник в игре</span>
+        <input id="mNick" type="text" maxlength="16" placeholder="Steve" autocomplete="off">
+      </label>
+      <label class="m-field">
+        <span>Промокод</span>
+        <input id="mPromo" type="text" maxlength="20" placeholder="Если есть" autocomplete="off">
+      </label>
+      <div class="m-foot">
+        <div class="m-price"><small>К оплате</small><b id="mPrice"></b></div>
+        <button class="btn btn-gold btn-big" id="mBuy">Купить</button>
+      </div>
+      <p class="m-msg" id="mMsg"></p>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast">IP скопирован — до встречи в игре!</div>
 
