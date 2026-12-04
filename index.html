@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARKANA — магическое RPG-выживание в Minecraft</title>
+<meta name="description" content="ARKANA — Minecraft-сервер с магией, маной, метеоритами, бестиарием, рейдами и торговлей. Java и Bedrock.">
+<meta property="og:title" content="ARKANA — магическое RPG-выживание">
+<meta property="og:description" content="Мана, заклинания, метеориты, рейды и Книга монстров. Заходи с Java и Bedrock.">
+<meta property="og:image" content="img/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%2312081f'/><path d='M8 2l5 12H10L8 9 6 14H3z' fill='%23b47cff'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Навигация ===== -->
+<header class="nav" id="nav">
+  <a class="logo" href="#top"><span class="logo-mark"></span>ARKANA</a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#world">Мир</a>
+    <a href="#systems">Системы</a>
+    <a href="#start">Как начать</a>
+    <a href="#shop">Привилегии</a>
+    <a href="#rules">Правила</a>
+  </nav>
+  <button class="btn btn-small btn-gold copy-ip" data-ip>Играть</button>
+  <button class="burger" id="burger" aria-label="Меню"><span></span><span></span></button>
+</header>
+
+<!-- ===== Главный экран ===== -->
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg"></div>
+  <canvas id="sparks"></canvas>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <div class="tag pixel"><span class="dot"></span>Сезон I · Пробуждение маны</div>
+    <h1 class="hero-title">ARKANA</h1>
+    <p class="hero-sub">Магическое RPG-выживание. Копи ману, изучай заклинания, охоться на метеориты
+      и защищай свой замок от рейдов — вместе с друзьями с Java и Bedrock.</p>
+
+    <div class="ip-box">
+      <div class="ip-left">
+        <span class="ip-label pixel">IP сервера</span>
+        <span class="ip-value" id="ipText">play.arkana.ru</span>
+      </div>
+      <button class="btn btn-gold copy-ip" data-ip>
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+        Скопировать
+      </button>
+    </div>
+
+    <div class="hero-meta">
+      <div class="meta"><span class="status" id="statusDot"></span><b id="online">—</b><span>игроков онлайн</span></div>
+      <div class="meta"><b>1.21.11</b><span>Java</span></div>
+      <div class="meta"><b>Bedrock</b><span>порт 19132</span></div>
+    </div>
+  </div>
+  <a class="scroll-hint" href="#world" aria-label="Листать вниз"><span></span></a>
+</section>
+
+<!-- ===== Мир / фичи с картинками ===== -->
+<section class="section" id="world">
+  <div class="section-head reveal">
+    <span class="kicker pixel">// что тебя ждёт</span>
+    <h2>Мир, где у каждого вечера есть сюжет</h2>
+    <p>Не очередной ванильный сервер с /home и /tpa. Здесь каждая механика написана под сервер с нуля.</p>
+  </div>
+
+  <div class="features">
+    <article class="feature big reveal">
+      <div class="f-img" style="--img:url(img/magic.jpg)"></div>
+      <div class="f-body">
+        <span class="f-tag" style="--c:#b47cff">Магия</span>
+        <h3>Мана и заклинания</h3>
+        <p>Полоска маны прямо над хотбаром. Способности, гримуары и магические предметы тратят ману —
+          а если уйдёшь в минус, получишь дебаффы. Рискнёшь?</p>
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div class="f-img" style="--img:url(img/meteor.jpg)"></div>
+      <div class="f-body">
+        <span class="f-tag" style="--c:#ff7a3d">Ивент</span>
+        <h3>Падение метеорита</h3>
+        <p>Огонь, земля, лёд или ветер. О падении предупреждают заранее, через 6–10 минут метеорит раскалывается
+          и разбрасывает лут. Успей первым.</p>
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div class="f-img" style="--img:url(img/bestiary.jpg)"></div>
+      <div class="f-body">
+        <span class="f-tag" style="--c:#4dffa6">Охота</span>
+        <h3>Книга монстров</h3>
+        <p>Уникальные мобы со своими навыками и лутом. Убивай, получай очки исследования
+          и открывай страницы бестиария.</p>
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div class="f-img" style="--img:url(img/raid.jpg)"></div>
+      <div class="f-body">
+        <span class="f-tag" style="--c:#ff4d6d">PvP</span>
+        <h3>Приваты и рейды</h3>
+        <p>Приват ставится блоком, а у блока есть прочность с голограммой. Динамит рядом её снимает —
+          на нуле регион падает. Строй стены толще.</p>
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div class="f-img" style="--img:url(img/market.jpg)"></div>
+      <div class="f-body">
+        <span class="f-tag" style="--c:#ffd166">Экономика</span>
+        <h3>Торговля и гильдия</h3>
+        <p>Аукцион, скупщики с плавающими ценами, гильдия торговцев и «Дом роскоши» с редкими товарами,
+          которые меняются каждый день.</p>
+      </div>
+    </article>
+
+    <article class="feature wide reveal">
+      <div class="f-img" style="--img:url(img/artifacts.jpg)"></div>
+      <div class="f-body">
+        <span class="f-tag" style="--c:#4dd8ff">Снаряжение</span>
+        <h3>Артефакты и специализации</h3>
+        <p>Четыре слота аксессуаров: ожерелье, эмблема и два кольца. Специализация брони, прокачка статов,
+          кастомные зачарования без лимитов наковальни — собери свой билд.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== Системы (мелкие фичи) ===== -->
+<section class="section section-dark" id="systems">
+  <div class="section-head reveal">
+    <span class="kicker pixel">// под капотом</span>
+    <h2>Больше 20 собственных систем</h2>
+    <p>Всё работает без модов на клиенте — достаточно принять ресурс-пак при входе.</p>
+  </div>
+  <div class="systems">
+    <div class="sys reveal"><i>✦</i><h4>Способности</h4><p>Активные навыки на слотах 1–9, кулдауны и стоимость в мане.</p></div>
+    <div class="sys reveal"><i>⚔</i><h4>Статы</h4><p>Сила, ловкость, живучесть — качай персонажа под свой стиль.</p></div>
+    <div class="sys reveal"><i>🜂</i><h4>Сюжетные NPC</h4><p>Диалоги с ветками и выбором ответов, квесты и последствия.</p></div>
+    <div class="sys reveal"><i>🎲</i><h4>Ежедневная рулетка</h4><p>Заходи каждый день — серия дней поднимает шанс редкого приза.</p></div>
+    <div class="sys reveal"><i>💰</i><h4>Деньги за мобов</h4><p>Каждый убитый моб приносит монеты, боссы — заметно больше.</p></div>
+    <div class="sys reveal"><i>🗝</i><h4>Лут в мире</h4><p>Сундуки в данжах и структурах с серверными предметами.</p></div>
+    <div class="sys reveal"><i>🎙</i><h4>Голосовой чат</h4><p>Simple Voice Chat — слышишь тех, кто рядом. И с Bedrock тоже.</p></div>
+    <div class="sys reveal"><i>📱</i><h4>Java + Bedrock</h4><p>Играй с ПК, телефона или консоли — на одном сервере.</p></div>
+  </div>
+</section>
+
+<!-- ===== Как начать ===== -->
+<section class="section" id="start">
+  <div class="section-head reveal">
+    <span class="kicker pixel">// за минуту</span>
+    <h2>Как начать играть</h2>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><span class="num pixel">01</span><h4>Скопируй IP</h4><p><b class="mono">play.arkana.ru</b><br>Bedrock — тот же адрес, порт 19132.</p></div>
+    <div class="step reveal"><span class="num pixel">02</span><h4>Добавь сервер</h4><p>Minecraft 1.21.11 → «Сетевая игра» → «Добавить сервер».</p></div>
+    <div class="step reveal"><span class="num pixel">03</span><h4>Прими ресурс-пак</h4><p>Без него не будет полоски маны и текстур предметов.</p></div>
+  </div>
+</section>
+
+<!-- ===== Привилегии ===== -->
+<section class="section section-dark" id="shop">
+  <div class="section-head reveal">
+    <span class="kicker pixel">// поддержи сервер</span>
+    <h2>Привилегии</h2>
+    <p>Косметика и удобство — без «доната на победу». Баланс решает скилл.</p>
+  </div>
+  <div class="ranks">
+    <div class="rank reveal" style="--c:#7ee0a1">
+      <h4>Странник</h4><div class="price">от … ₽</div>
+      <ul><li>Цветной ник</li><li>2 точки дома</li><li>+10% к максимуму маны</li></ul>
+      <button class="btn btn-ghost">Выбрать</button>
+    </div>
+    <div class="rank reveal" style="--c:#4dd8ff">
+      <h4>Маг</h4><div class="price">от … ₽</div>
+      <ul><li>Всё из «Странника»</li><li>/hat и /craft</li><li>Быстрее реген маны</li><li>Частицы при телепорте</li></ul>
+      <button class="btn btn-ghost">Выбрать</button>
+    </div>
+    <div class="rank hot reveal" style="--c:#b47cff">
+      <span class="ribbon pixel">Хит</span>
+      <h4>Архимаг</h4><div class="price">от … ₽</div>
+      <ul><li>Всё из «Мага»</li><li>Слот на аукционе x2</li><li>Ежедневный бонус в рулетке</li><li>Уникальный титул</li></ul>
+      <button class="btn btn-gold">Выбрать</button>
+    </div>
+    <div class="rank reveal" style="--c:#ffd166">
+      <h4>Легенда</h4><div class="price">от … ₽</div>
+      <ul><li>Всё из «Архимага»</li><li>Свой цвет и префикс</li><li>Питомец-фамильяр</li><li>Голос в выборе ивентов</li></ul>
+      <button class="btn btn-ghost">Выбрать</button>
+    </div>
+  </div>
+  <p class="note">Черновик: названия, состав и цены — заглушки, поменяем под сервер.</p>
+</section>
+
+<!-- ===== Правила + FAQ ===== -->
+<section class="section" id="rules">
+  <div class="two-col">
+    <div class="reveal">
+      <span class="kicker pixel">// коротко</span>
+      <h2>Правила</h2>
+      <ol class="rules">
+        <li><b>Читы и макросы</b> — бан без предупреждения.</li>
+        <li><b>Рейды разрешены</b> — но только через механику прочности привата, без багов.</li>
+        <li><b>Уважай других</b> — без оскорблений, политики и спама в чате.</li>
+        <li><b>Баги</b> — сообщи администрации, за находку дадим награду.</li>
+        <li><b>Реклама</b> других серверов — мут.</li>
+      </ol>
+    </div>
+    <div class="reveal">
+      <span class="kicker pixel">// частые вопросы</span>
+      <h2>FAQ</h2>
+      <details><summary>Нужна лицензия?</summary><p>Нет, заходи с любого лаунчера. Ник защищается паролем при первом входе.</p></details>
+      <details><summary>Можно с телефона?</summary><p>Да, через Minecraft Bedrock: тот же IP, порт 19132.</p></details>
+      <details><summary>Нужно ставить моды?</summary><p>Нет. Всё серверное, нужен только ресурс-пак — он предложится сам.</p></details>
+      <details><summary>Когда вайп?</summary><p>Раз в сезон, о дате предупреждаем за две недели в Discord и Telegram.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Призыв + футер ===== -->
+<section class="cta reveal">
+  <div class="cta-bg"></div>
+  <h2>Мана уже копится. <span class="grad" style="white-space:nowrap">Твоя — нет.</span></h2>
+  <div class="cta-actions">
+    <button class="btn btn-gold btn-big copy-ip" data-ip>Скопировать IP</button>
+    <a class="btn btn-ghost btn-big" href="#" target="_blank" rel="noopener">Discord</a>
+    <a class="btn btn-ghost btn-big" href="#" target="_blank" rel="noopener">Telegram</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div><span class="logo small"><span class="logo-mark"></span>ARKANA</span> © 2026</div>
+  <div class="muted">Не является официальным продуктом Minecraft. Не одобрено и не связано с Mojang или Microsoft.</div>
+</footer>
+
+<div class="toast" id="toast">IP скопирован — до встречи в игре!</div>
+
+<script src="app.js"></script>
+</body>
+</html>
